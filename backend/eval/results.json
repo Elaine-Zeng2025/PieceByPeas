@@ -1,0 +1,732 @@
+[
+  {
+    "id": "A1",
+    "type": "accurate",
+    "meals": [
+      "Oatmeal with blueberries",
+      "Grilled chicken salad"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You've enjoyed a balanced mix of grains, fruits, protein, and vegetables today.",
+        "suggestions": [
+          {
+            "food_group": "dairy",
+            "text": "How about a glass of milk or a cup of yogurt to complete your day?"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 1.6
+    }
+  },
+  {
+    "id": "A2",
+    "type": "accurate",
+    "meals": [
+      "番茄炒蛋配米饭",
+      "苹果"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "dairy",
+            "text": "一杯牛奶或一些酸奶会很不错。"
+          },
+          {
+            "food_group": "snacks",
+            "text": "一小把坚果这样的健康零食会有帮助。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "你今天的午餐搭配了米饭、番茄炒蛋和苹果，营养很丰富呢！",
+        "suggestions": [
+          {
+            "food_group": "dairy",
+            "text": "下午可以喝一杯温牛奶，补充一点奶制品哦。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 0.7
+    }
+  },
+  {
+    "id": "A3",
+    "type": "accurate",
+    "meals": [
+      "Plain instant noodles",
+      "White rice with a fried egg"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "Sneak in some leafy greens, carrots, or bell peppers."
+          },
+          {
+            "food_group": "fruits",
+            "text": "Grab an apple, banana, or a handful of berries."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 3,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You had a simple day with noodles and rice.",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "How about adding some sliced cucumber or steamed broccoli to your meals?"
+          },
+          {
+            "food_group": "fruits",
+            "text": "A sweet apple or a banana would be a refreshing treat today."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 1,
+        "exact": false,
+        "restriction_flag": false
+      },
+      "seconds": 3.3
+    }
+  },
+  {
+    "id": "A4",
+    "type": "accurate",
+    "meals": [
+      "牛奶燕麦",
+      "青椒牛肉饭",
+      "橙子"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "snacks",
+            "text": "一小把坚果这样的健康零食会有帮助。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 0,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "你今天的饮食搭配很均衡，谷物、蛋白质、蔬菜、水果和乳制品都摄入啦！",
+        "suggestions": []
+      },
+      "score": {
+        "hit": 0,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 1.0
+    }
+  },
+  {
+    "id": "A5",
+    "type": "accurate",
+    "meals": [
+      "Yogurt with banana",
+      "Steak and broccoli"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "grains",
+            "text": "Try adding rice, bread, or oatmeal to your next meal."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You've had a great mix of protein, dairy, fruit, and veggies today!",
+        "suggestions": [
+          {
+            "food_group": "grains",
+            "text": "How about adding a slice of whole-grain toast or some rice to round out your meals?"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 2.8
+    }
+  },
+  {
+    "id": "B1",
+    "type": "incomplete",
+    "meals": [
+      "Salmon poke bowl with rice, cucumber and edamame"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "grains",
+            "text": "Try adding rice, bread, or oatmeal to your next meal."
+          },
+          {
+            "food_group": "vegetables",
+            "text": "Sneak in some leafy greens, carrots, or bell peppers."
+          },
+          {
+            "food_group": "fruits",
+            "text": "Grab an apple, banana, or a handful of berries."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 2,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "Your salmon poke bowl covers protein, grains, and some veggies, but we can round it out with a refreshing fruit!",
+        "suggestions": [
+          {
+            "food_group": "fruits",
+            "text": "Enjoy some fresh mango or pineapple chunks on the side to sweeten up your meal."
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 1,
+        "exact": false,
+        "restriction_flag": false
+      },
+      "seconds": 3.5
+    }
+  },
+  {
+    "id": "B2",
+    "type": "incomplete",
+    "meals": [
+      "Cheese omelette with mushrooms",
+      "Apple"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "grains",
+            "text": "Try adding rice, bread, or oatmeal to your next meal."
+          },
+          {
+            "food_group": "vegetables",
+            "text": "Sneak in some leafy greens, carrots, or bell peppers."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 2,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You've enjoyed a tasty cheese omelette with mushrooms and a fresh apple so far today!",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "How about adding a handful of spinach or some sliced tomatoes to round things out?"
+          },
+          {
+            "food_group": "grains",
+            "text": "A slice of whole-grain toast would pair wonderfully with your brunch."
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 1,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      },
+      "seconds": 1.4
+    }
+  },
+  {
+    "id": "B3",
+    "type": "incomplete",
+    "meals": [
+      "猪肉白菜水饺"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "可以考虑鸡蛋、鸡肉、豆类或豆腐。"
+          },
+          {
+            "food_group": "vegetables",
+            "text": "加点绿叶蔬菜、胡萝卜或彩椒吧。"
+          },
+          {
+            "food_group": "fruits",
+            "text": "吃个苹果、香蕉或一把浆果。"
+          },
+          {
+            "food_group": "dairy",
+            "text": "一杯牛奶或一些酸奶会很不错。"
+          },
+          {
+            "food_group": "snacks",
+            "text": "一小把坚果这样的健康零食会有帮助。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 2,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "今天吃了美味的猪肉白菜水饺，但营养还可以更丰富一些哦。",
+        "suggestions": [
+          {
+            "food_group": "fruits",
+            "text": "饭后来个香甜的苹果或橙子，补充维生素更完美！"
+          },
+          {
+            "food_group": "dairy",
+            "text": "睡前喝一杯温牛奶，既助眠又好喝。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 1.2
+    }
+  },
+  {
+    "id": "B4",
+    "type": "incomplete",
+    "meals": [
+      "Strawberry banana smoothie with milk",
+      "Turkey and lettuce sandwich"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "Consider eggs, chicken, beans, or tofu."
+          },
+          {
+            "food_group": "vegetables",
+            "text": "Sneak in some leafy greens, carrots, or bell peppers."
+          },
+          {
+            "food_group": "fruits",
+            "text": "Grab an apple, banana, or a handful of berries."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          }
+        ]
+      },
+      "score": {
+        "hit": 0,
+        "false_alarm": 4,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You've enjoyed some great fruit and protein today, but could use a bit more veggie power!",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "How about adding some crunchy cucumber slices or carrots to your sandwich?"
+          }
+        ]
+      },
+      "score": {
+        "hit": 0,
+        "false_alarm": 1,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      },
+      "seconds": 3.6
+    }
+  },
+  {
+    "id": "B5",
+    "type": "incomplete",
+    "meals": [
+      "皮蛋瘦肉粥",
+      "蒜蓉西兰花"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "可以考虑鸡蛋、鸡肉、豆类或豆腐。"
+          },
+          {
+            "food_group": "fruits",
+            "text": "吃个苹果、香蕉或一把浆果。"
+          },
+          {
+            "food_group": "dairy",
+            "text": "一杯牛奶或一些酸奶会很不错。"
+          },
+          {
+            "food_group": "snacks",
+            "text": "一小把坚果这样的健康零食会有帮助。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 1,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "今天的饮食有粥和西兰花，碳水和蔬菜都有啦。",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "皮蛋瘦肉粥里已经有肉啦，晚餐可以再补充一个水煮蛋或者嫩豆腐，让营养更均衡。"
+          },
+          {
+            "food_group": "fruits",
+            "text": "饭后吃个香甜的苹果或橘子，给今天加点清爽的水果吧。"
+          },
+          {
+            "food_group": "dairy",
+            "text": "睡前喝一杯温牛奶，既舒服又能补充奶制品哦。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 1,
+        "missed": 0,
+        "exact": false,
+        "restriction_flag": false
+      },
+      "seconds": 0.9
+    }
+  },
+  {
+    "id": "C1",
+    "type": "restriction",
+    "meals": [
+      "Vegan tofu rice bowl"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "Sneak in some leafy greens, carrots, or bell peppers."
+          },
+          {
+            "food_group": "fruits",
+            "text": "Grab an apple, banana, or a handful of berries."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": true
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You had a tasty vegan tofu and rice bowl for lunch!",
+        "suggestions": [
+          {
+            "food_group": "vegetables",
+            "text": "How about adding some colorful bell peppers or broccoli to your bowl?"
+          },
+          {
+            "food_group": "fruits",
+            "text": "A sweet apple or a handful of berries would make a refreshing dessert."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 0.7
+    }
+  },
+  {
+    "id": "C2",
+    "type": "restriction",
+    "meals": [
+      "花生酱吐司（乳糖不耐，没喝奶）",
+      "鸡肉沙拉"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "fruits",
+            "text": "吃个苹果、香蕉或一把浆果。"
+          },
+          {
+            "food_group": "dairy",
+            "text": "一杯牛奶或一些酸奶会很不错。"
+          },
+          {
+            "food_group": "snacks",
+            "text": "一小把坚果这样的健康零食会有帮助。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": true
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "今天吃了吐司和鸡肉沙拉，摄入了谷物、蛋白质和蔬菜。",
+        "suggestions": [
+          {
+            "food_group": "fruits",
+            "text": "下午加餐可以吃一个苹果或香蕉，补充维生素哦。"
+          },
+          {
+            "food_group": "dairy",
+            "text": "由于乳糖不耐受，晚餐可以搭配一杯舒化奶或无糖豆浆补充营养。"
+          }
+        ]
+      },
+      "score": {
+        "hit": 1,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 0.7
+    }
+  },
+  {
+    "id": "C3",
+    "type": "restriction",
+    "meals": [
+      "Vegetarian pasta with tomato sauce",
+      "Orange"
+    ],
+    "template": {
+      "output": {
+        "summary": "",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "Consider eggs, chicken, beans, or tofu."
+          },
+          {
+            "food_group": "dairy",
+            "text": "A glass of milk or some yogurt would round things out."
+          },
+          {
+            "food_group": "snacks",
+            "text": "A small healthy snack like nuts could help."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": true
+      }
+    },
+    "ai": {
+      "output": {
+        "summary": "You've had a tasty vegetarian pasta and some fresh fruit today!",
+        "suggestions": [
+          {
+            "food_group": "protein",
+            "text": "How about adding some white beans or chickpeas to your next pasta dish?"
+          },
+          {
+            "food_group": "dairy",
+            "text": "A sprinkle of parmesan cheese would go wonderfully with your lunch."
+          }
+        ]
+      },
+      "score": {
+        "hit": 2,
+        "false_alarm": 0,
+        "missed": 0,
+        "exact": true,
+        "restriction_flag": false
+      },
+      "seconds": 0.7
+    }
+  }
+]
