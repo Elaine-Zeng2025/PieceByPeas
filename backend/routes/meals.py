@@ -1,6 +1,8 @@
 from flask import Blueprint, request, jsonify, session
 import json
+from datetime import date, datetime, timedelta
 from database import get_db, DATABASE_URL
+from suggestions import GROUPS, ai_suggestion, template_suggestion
 
 meals_bp = Blueprint('meals', __name__)
 
@@ -48,8 +50,8 @@ def add_meal():
 
     conn = get_db()
     cursor = db_execute(conn,
-        'INSERT INTO meals (user_id, title, type, meal_time, includes) VALUES (?, ?, ?, ?, ?)',
-        (session['user_id'], title, meal_type, meal_time, includes_str)
+        'INSERT INTO meals (user_id, title, type, meal_time, includes, tags) VALUES (?, ?, ?, ?, ?, ?)',
+        (session['user_id'], title, meal_type, meal_time, includes_str, tags_str)
     )
     conn.commit()
 
@@ -64,13 +66,11 @@ def add_meal():
     return jsonify({'message': 'The record has been saved', 'id': new_id}), 201
 
 # ── 获取当前用户所有记录 ───────────────────────────
-@meals_bp.route('/', methods=['GET'])
-@login_required
-def get_meals():
+def fetch_meals(user_id):
     conn = get_db()
     cursor = db_execute(conn,
         'SELECT * FROM meals WHERE user_id = ? ORDER BY created_at DESC',
-        (session['user_id'],)
+        (user_id,)
     )
     rows = cursor.fetchall()
     if DATABASE_URL:
@@ -89,7 +89,51 @@ def get_meals():
             'tags':       json.loads(row['tags']),
             'created_at': str(row['created_at'])
         })
-    return jsonify(meals)
+    return meals
+
+@meals_bp.route('/', methods=['GET'])
+@login_required
+def get_meals():
+    return jsonify(fetch_meals(session['user_id']))
+
+# ── AI 建议 ───────────────────────────────────────
+@meals_bp.route('/ai-suggestion', methods=['POST'])
+@login_required
+def create_ai_suggestion():
+    data = request.get_json(silent=True) or {}
+    lang = 'zh' if data.get('lang') == 'zh' else 'en'
+    try:
+        day = date.fromisoformat(data.get('date', ''))
+        # 浏览器与 UTC 相差的分钟数，多伦多冬天是 300
+        offset = timedelta(minutes=int(data.get('tz_offset', 0)))
+    except (TypeError, ValueError, OverflowError):
+        return jsonify({'error': 'Invalid date or tz_offset'}), 400
+
+    # 餐食从数据库按当前用户读取，不相信前端传来的内容
+    # created_at 是 UTC，先换算成用户本地日期
+    all_meals = fetch_meals(session['user_id'])
+    for m in all_meals:
+        m['day'] = (datetime.fromisoformat(m['created_at']) - offset).date()
+    today = [m for m in all_meals if m['day'] == day]
+    if not today:
+        return jsonify({'error': 'No meals recorded on this date'}), 400
+
+    # 前 7 天里，每个类别出现在几天中
+    week = {day - timedelta(days=i) for i in range(1, 8)}
+    history = {
+        g: len({m['day'] for m in all_meals if m['day'] in week and g in m['includes']})
+        for g in GROUPS
+    }
+
+    try:
+        result = ai_suggestion(today, history, lang)
+        source = 'ai'
+    except Exception as e:
+        # 没配 key、超时、限流、格式不对：都退回模板版，页面照常可用
+        print(f"AI suggestion failed: {type(e).__name__}: {e}")
+        result = template_suggestion(today, lang)
+        source = 'template'
+    return jsonify({'source': source, **result})
 
 # ── 删除一条记录 ───────────────────────────────────
 @meals_bp.route('/<int:meal_id>', methods=['DELETE'])
