@@ -41,6 +41,9 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         ''')
+        # CREATE TABLE IF NOT EXISTS 不会给已存在的旧表补列
+        for table in ('users', 'meals'):
+            cursor.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS tags TEXT NOT NULL DEFAULT '[]'")
         conn.commit()
         cursor.close()
     else:
@@ -67,6 +70,11 @@ def init_db():
                 FOREIGN KEY (user_id) REFERENCES users(id)
             )
         ''')
+        # SQLite 没有 ADD COLUMN IF NOT EXISTS，先查再加
+        for table in ('users', 'meals'):
+            columns = [row['name'] for row in conn.execute(f'PRAGMA table_info({table})')]
+            if 'tags' not in columns:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN tags TEXT NOT NULL DEFAULT '[]'")
         conn.commit()
 
     conn.close()

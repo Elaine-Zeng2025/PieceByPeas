@@ -1,14 +1,26 @@
 from flask import Blueprint, request, jsonify, session
 from database import get_db, DATABASE_URL
+from werkzeug.security import generate_password_hash, check_password_hash
 import hashlib
+import hmac
 import re
 
 
 auth_bp = Blueprint('auth', __name__)
 
 def hash_password(password):
-    """用 SHA-256 对密码加密，存入数据库的永远是哈希值而非明文"""
-    return hashlib.sha256(password.encode()).hexdigest()
+    """加盐慢哈希（werkzeug 默认 scrypt）。同一个密码每次生成的结果都不同。"""
+    return generate_password_hash(password)
+
+def is_legacy_hash(stored):
+    """旧版 SHA-256 是 64 位十六进制；werkzeug 的格式是 'scrypt:...$盐$哈希'"""
+    return re.fullmatch(r'[0-9a-f]{64}', stored) is not None
+
+def verify_password(stored, password):
+    if is_legacy_hash(stored):
+        old = hashlib.sha256(password.encode()).hexdigest()
+        return hmac.compare_digest(stored, old)
+    return check_password_hash(stored, password)
 
 def is_valid_email(email):
     return re.match(r'^[^@]+@[^@]+\.[^@]+$', email)
@@ -57,26 +69,36 @@ def login():
     email    = data.get('email', '').strip()
     password = data.get('password', '')
 
+    # 加盐后同一密码的哈希每次都不同，不能再写 WHERE password = ?
+    # 所以先按邮箱取出用户，再在 Python 里校验
     conn = get_db()
-    if DATABASE_URL:
-        cursor = conn.cursor()
-        cursor.execute(
-            'SELECT * FROM users WHERE email = %s AND password = %s',
-            (email, hash_password(password))
-        )
-        user = cursor.fetchone()
-        cursor.close()
-    else:
-        user = conn.execute(
-            'SELECT * FROM users WHERE email = ? AND password = ?',
-            (email, hash_password(password))
-        ).fetchone()
-    conn.close()
+    try:
+        if DATABASE_URL:
+            cursor = conn.cursor()
+            cursor.execute('SELECT * FROM users WHERE email = %s', (email,))
+            user = cursor.fetchone()
+            cursor.close()
+        else:
+            user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
 
-    if not user:
-        return jsonify({'error': 'Incorrect email address or password'}), 401
+        if not user or not verify_password(user['password'], password):
+            return jsonify({'error': 'Incorrect email address or password'}), 401
 
-    user = dict(user)
+        user = dict(user)
+
+        # 老用户登录成功的这一刻才有明文密码，顺手升级成新哈希
+        if is_legacy_hash(user['password']):
+            new_hash = hash_password(password)
+            if DATABASE_URL:
+                cursor = conn.cursor()
+                cursor.execute('UPDATE users SET password = %s WHERE id = %s', (new_hash, user['id']))
+                cursor.close()
+            else:
+                conn.execute('UPDATE users SET password = ? WHERE id = ?', (new_hash, user['id']))
+            conn.commit()
+    finally:
+        conn.close()
+
     session['user_id'] = user['id']
     session['username'] = user['username']
 
