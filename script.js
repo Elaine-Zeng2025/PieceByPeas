@@ -29,14 +29,21 @@ function getSelectedTags() {
   return [...document.querySelectorAll('.tag-option.selected')].map(b => b.dataset.tag);
 }
 
+// 数据库存的是 UTC，末尾加 Z 才会换算成用户本地时间
 function parseDate(str) {
   if (!str) return null;
-  return new Date(str.replace(' ', 'T'));
+  return new Date(str.replace(' ', 'T') + 'Z');
 }
 
 function getDateStr(str) {
-  if (!str) return null;
-  return str.substring(0, 10);
+  const d = parseDate(str);
+  return d ? toDateStr(d) : null;
+}
+
+function toDateStr(d) {
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day   = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${month}-${day}`;
 }
 
 // ══════════════════════════════════════
@@ -254,13 +261,14 @@ function switchTab(tab) {
   renderLog();
 }
 
-function getMealsForDate(offset) {
+function getDateForOffset(offset) {
   const d = new Date();
   d.setDate(d.getDate() + offset);
-  const year  = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day   = String(d.getDate()).padStart(2, '0');
-  const dateStr = `${year}-${month}-${day}`;
+  return toDateStr(d);
+}
+
+function getMealsForDate(offset) {
+  const dateStr = getDateForOffset(offset);
   return allMeals.filter(m => getDateStr(m.created_at) === dateStr);
 }
 
@@ -321,7 +329,49 @@ function renderToday() {
     </div>`;
   }).join('');
 
-  if (sugEl) sugEl.innerHTML = buildSuggestions(meals);
+  if (sugEl) {
+    sugEl.innerHTML = buildSuggestions(meals) + `
+      <button class="ai-btn" id="aiBtn">${t('ai_button')}</button>
+      <p class="ai-note">${t('ai_note')}</p>
+      <div id="aiResult"></div>`;
+    document.getElementById('aiBtn').addEventListener('click', () => loadAiSuggestion(getDateForOffset(logOffset)));
+  }
+}
+
+// 点按钮才调用 LLM：省额度，也让用户知道内容会发给第三方
+async function loadAiSuggestion(date) {
+  const btn = document.getElementById('aiBtn');
+  const box = document.getElementById('aiResult');
+  btn.disabled = true;
+  btn.textContent = t('ai_loading');
+  try {
+    const { ok, data } = await apiFetch('/meals/ai-suggestion', {
+      method: 'POST', body: JSON.stringify({ date, lang: getLang(), tz_offset: new Date().getTimezoneOffset() })
+    });
+    if (!ok) throw new Error(data.error);
+    renderAiSuggestion(box, data);
+  } catch (err) {
+    box.textContent = t('ai_error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t('ai_button');
+  }
+}
+
+// 用 textContent 而不是 innerHTML：LLM 的输出不可信，不能当 HTML 执行
+function renderAiSuggestion(box, data) {
+  const card = document.createElement('div');
+  card.className = 'suggestions-box';
+  const addLine = (className, text) => {
+    const el = document.createElement('div');
+    el.className = className;
+    el.textContent = text;
+    card.appendChild(el);
+  };
+  addLine('suggestions-title', data.source === 'ai' ? t('ai_title') : t('ai_fallback'));
+  if (data.summary) addLine('suggestion-item', data.summary);
+  data.suggestions.forEach(s => addLine('suggestion-item', '• ' + s.text));
+  box.replaceChildren(card);
 }
 
 function renderHistory() {

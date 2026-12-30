@@ -757,6 +757,22 @@ body {
   margin-top: 5px;
 }
 
+/* AI suggestion */
+.ai-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--green-dark);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-btn:disabled { opacity: 0.6; cursor: wait; }
+.ai-note { margin-top: 0.4rem; font-size: 0.75rem; color: var(--text-mid); }
+
 /* History */
 .history-card {
   background: var(--white);
